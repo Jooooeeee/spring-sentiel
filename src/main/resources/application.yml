@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-sentinel-demo
+
+# Sentinel 配置
+sentinel:
+  transport:
+    # Sentinel Dashboard 地址
+    dashboard: localhost:8080
+    # 应用与 Dashboard 通信端口（默认 8719）
+    port: 8719
+  # 启动时懒加载（首次访问时初始化）
+  eager: true
+  # 数据源配置（可选）
+  datasource:
+    ds1:
+      nacos:
+        server-addr: localhost:8848
+        data-id: ${spring.application.name}-flow-rules
+        group-id: DEFAULT_GROUP
+        data-type: json
+        rule-type: flow
+
+# 日志级别
+logging:
+  level:
+    com.alibaba.csp: DEBUG
+    root: INFO
