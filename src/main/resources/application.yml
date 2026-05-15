@@ -9,7 +9,7 @@ spring:
 sentinel:
   transport:
     # Sentinel Dashboard 地址
-    dashboard: localhost:8080
+    dashboard: localhost:8858
     # 应用与 Dashboard 通信端口（默认 8719）
     port: 8719
   # 启动时懒加载（首次访问时初始化）

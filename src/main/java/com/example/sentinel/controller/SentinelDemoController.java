@@ -47,22 +47,12 @@ public class SentinelDemoController {
     @GetMapping("/hello")
     public Map<String, Object> hello() {
         Map<String, Object> result = new HashMap<>();
-        
-        try (Entry entry = SphU.entry("hello")) {
-            // 被保护的业务逻辑
-            result.put("success", true);
-            result.put("message", "Hello Sentinel! 请求成功 ✅");
-            result.put("time", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
-            
-        } catch (BlockException e) {
-            // 被限流/降级时的处理
-            log.warn("[Sentinel] 请求被限流！资源：hello，原因：{}", e.getClass().getSimpleName());
-            result.put("success", false);
-            result.put("message", "系统繁忙，请稍后再试 ❌（已被限流）");
-            result.put("errorType", e.getClass().getSimpleName());
-            result.put("time", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
-        }
-        
+
+        // 被保护的业务逻辑
+        result.put("success", true);
+        result.put("message", "Hello Sentinel! 请求成功 ✅");
+        result.put("time", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+
         return result;
     }
 
